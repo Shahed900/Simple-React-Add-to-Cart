@@ -16,10 +16,20 @@ const products = [
 const App = () => {
 
   const [cart, setCart] = useState([])
+  console.log(cart)
 
   const addCart = (product) => {
-      setCart((items) => [...items, product])
+      setCart((items) => [...items, {id: Date.now(), productName: product.name, productPrice: product.price}])
   }
+
+  // delete product 
+
+  const deleteProduct = (id) => {
+    setCart(cart.filter((item) => item.id !== id))
+  }
+
+
+
   return (
     <div className="max-w-5xl  mx-auto px-4 py-24 ">
       <h1 className="font-bold text-2xl mb-4 ">Product Cart</h1>
@@ -35,17 +45,21 @@ const App = () => {
           ))
         }
       </div>
-      <h2 className="mt-4 font-bold text-xl">Cart</h2>
+      <h2 className="mt-4 font-bold text-xl">Cart {cart.length}</h2>
 
       {
         cart.length === 0 ? (<p className="text-gray-400"> Your Cart is empty</p>) : 
-        <ul className="list-disc">
-          {
-            cart.map((item, index) => (
-              <li className="text-gray-800" key={index}>{item.name} - ${item.price}</li>
-            ))
-          }
-        </ul>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {
+          cart.map((item,index) => (
+            <div key={index} className="shadow-sm hover:shadow-md border border-gray-500 py-4 px-4 rounded">
+              <h1 className="text-xl font-semibold mb-2 text-gray-800">{item.productName}</h1>
+              <p className="text-gray-500 mb-2">${item.productPrice}</p>
+              <button onClick={() => deleteProduct(item.id)}  className="bg-red-600 text-white px-3 py-2 rounded cursor-pointer">Delete</button>
+            </div>
+          ))
+        }
+      </div>
       }
       
     </div>
